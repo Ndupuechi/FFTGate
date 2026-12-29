@@ -14,7 +14,6 @@ If you use FFTGate in your research, please cite:
   author  = {Ndupuechi, Emeka and Beecks, Christian},
   journal = {Information Fusion},
   volume  = {129},
-  pages   = {103987},
   year    = {2026},
   doi     = {10.1016/j.inffus.2025.103987}
 }
