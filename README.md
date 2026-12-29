@@ -18,7 +18,7 @@ If you use FFTGate in your research, please cite:
   year    = {2026},
   doi     = {10.1016/j.inffus.2025.103987}
 }
-
+```
 ---
 
 ## Overview
