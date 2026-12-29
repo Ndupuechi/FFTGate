@@ -143,7 +143,7 @@ Both ablation studies are conducted on CIFAR-100 using VGG16. **Best** and **Las
 
 ### Effect of Varying the Temporal Activation History Window Length $T$
 
-| $T$ | Best | Last |
+| $\mathbf{T}$ | Best | Last |
 | ---: | ---: | ---: |
 | 8 | 67.20 | 66.81 |
 | 16 | 68.72 | 68.24 |
