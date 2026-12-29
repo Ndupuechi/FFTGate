@@ -38,7 +38,7 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 
 | Directory | Contents |
 | --- | --- |
-| [AblationStudy](AblationStudy/) | Ablation studies on CIFAR-100 using VGG16 to analyze (i) the effect of [individual FFTGate components](AblationStudy/FFTGate_vs_Components/VGG16_Cifar100/) and (ii) the effect of varying [FFTGate's temporal activation history window length $T$](AblationStudy/FFTGate_vs_T-T8_T16_T32_T64_T128_T256_T512/VGG16_Cifar100/) on model performance, and corresponding results including training and test logs. |
+| [AblationStudy](AblationStudy/) | Ablation studies on CIFAR-100 using VGG16 to analyze (i) the effect of [individual FFTGate components](AblationStudy/FFTGate_vs_Components/VGG16_Cifar100/) and (ii) the effect of varying [FFTGate's temporal activation history window length (T)](AblationStudy/FFTGate_vs_T-T8_T16_T32_T64_T128_T256_T512/VGG16_Cifar100/) on model performance, and corresponding results including training and test logs. |
 | [CIFAR](CIFAR/) | Image classification experiments using VGG16 on [CIFAR-10](CIFAR/CIFAR10/VGG16/) and [CIFAR-100](CIFAR/CIFAR100/), and corresponding results including training and test logs. |
 | [Comparative_Study/Results](Comparative_Study/Results/) | Results of comparative evaluation against state-of-the-art activation functions, ablation studies, gradient signal-to-noise ratio analysis, and [training and inference efficiency analyses](Comparative_Study/Results/ComplexityandEfficiencyAnalysis/), including comparison plots. |
 | [Figures](Figures/) | Overview of the proposed FFTGate framework. |
@@ -160,15 +160,13 @@ Each component was incrementally added to evaluate its effect on both the best a
 
 | Variant | Best | Last |
 | --- | ---: | ---: |
-| No FFT-based gating, $x\sigma(x)$ | 65.33 | 64.94 |
-| No FFT-based suppression term, $x\sigma(\gamma_1 x)$ | 67.12 | 66.51 |
+| No FFT-based gating | 65.33 | 64.94 |
+| No FFT-based suppression term | 67.12 | 66.51 |
 | Base FFTGate | 67.62 | 67.39 |
 | + Residual smoothing | 67.90 | 67.18 |
 | + James–Stein smoothing | 68.61 | 68.33 |
 | + Adaptive target regularization | 68.70 | 68.28 |
 | **+ Temporal activation history decay (full FFTGate)** | **69.55** | **69.18** |
-
-The full FFTGate configuration improves Top-1 test accuracy by 1.93 percentage points over Base FFTGate at the best epoch.
 
 
 ## ⚡ Training and Inference Efficiency
