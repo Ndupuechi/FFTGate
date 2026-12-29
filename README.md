@@ -179,7 +179,7 @@ The training and inference efficiency of FFTGate with a temporal activation hist
 
 Comparison of training runtime per epoch, peak GPU memory, and throughput.
 
-| Activation function | Runtime (s/epoch) EN → FR | Runtime (s/epoch) FR → EN | Peak VRAM (MB) EN → FR | Peak VRAM (MB) FR → EN | Throughput EN → FR | Throughput FR → EN |
+| Activation function | Runtime (s/epoch)<br>EN → FR | Runtime (s/epoch)<br>FR → EN | Peak VRAM (MB)<br>EN → FR | Peak VRAM (MB)<br>FR → EN | Throughput<br>EN → FR | Throughput<br>FR → EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ReLU | 58.51 | 58.61 | 2622.52 | 2569.00 | 10.67 | 10.65 |
 | GELU | 58.66 | 59.79 | 2977.62 | 2934.99 | 10.64 | 10.44 |
@@ -191,13 +191,11 @@ Comparison of training runtime per epoch, peak GPU memory, and throughput.
 
 Comparison of average inference latency per batch, peak GPU memory, and throughput.
 
-| Activation function | Latency (ms/batch) EN → FR | Latency (ms/batch) FR → EN | Peak VRAM (MB) EN → FR | Peak VRAM (MB) FR → EN | Throughput EN → FR | Throughput FR → EN |
+| Activation function | Latency (ms/batch)<br>EN → FR | Latency (ms/batch)<br>FR → EN | Peak VRAM (MB)<br>EN → FR | Peak VRAM (MB)<br>FR → EN | Throughput<br>EN → FR | Throughput<br>FR → EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ReLU | 19.73 | 20.39 | 1311.86 | 1272.26 | 0.1084 | 0.1314 |
 | GELU | 20.32 | 21.60 | 1311.86 | 1272.26 | 0.1082 | 0.1280 |
-| TanhExp | 21.81 | 23.39 | 1312.65 | 1272.23 | 0.0951 | 0.1210 |
+| TanhExp | 21.81 | 23.39 | 1312.65 | 1272.23 | 0.1015 | 0.1210 |
 | GEGLU | 44.74 | 49.33 | 2131.78 | 2101.21 | 0.0526 | 0.0612 |
 | **FFTGate** | 26.96 | 27.24 | 1334.90 | 1305.34 | 0.0849 | 0.1010 |
-
-For French to English, FFTGate reduces inference latency from 49.33 to 27.24 ms per batch compared with GEGLU. ReLU remains the fastest of the evaluated activation functions in both directions.
 
