@@ -30,26 +30,9 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 ## Architecture
 
 <p align="center">
-  <img src="figures/fftgate_architecture.svg" width="750" alt="Overview of the proposed FFTGate framework">
+  <img src="Figures/fftgate_architecture.svg" width="750" alt="Overview of the proposed FFTGate framework">
 </p>
 
-
-## Architecture
-
-```mermaid
-flowchart TD
-    X["Current pre-activation input"] --> M["Mean per channel for the current batch"]
-    M --> H["Update activation history over T batches"]
-    H --> D["Apply temporal decay"]
-    D --> F["Temporal FFT and mean spectral magnitude per channel"]
-    F --> G["Sigmoid gate"]
-    X --> G
-    G --> P["Elementwise multiplication"]
-    X --> P
-    P --> Y["Activation output"]
-```
-
-*Figure 1. FFTGate during training. The FFT operates across successive batches.*
 
 ### FFT-based gating
 
