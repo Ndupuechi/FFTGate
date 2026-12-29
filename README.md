@@ -30,20 +30,9 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 ## Architecture
 
 <p align="center">
-  <img src="Figures/fftgate_architecture.svg" width="750" alt="Overview of the proposed FFTGate framework">
+  <img src="Figures/fftgate_architecture.svg" width="550" alt="Overview of the proposed FFTGate framework">
 </p>
 
-
-
-### FFT-based gating
-
-For a pre-activation value $x$ in channel $c$, the activation output is
-
-$$
-\operatorname{FFTGate}(x) = x\,\sigma\!\left(\gamma_1 x - \lambda_f \bar{f}_c\right).
-$$
-
-Here, $\bar{f}_c$ denotes the average spectral magnitude for channel $c$, and $\sigma$ denotes the sigmoid function. The trainable parameters $\gamma_1$ and $\lambda_f$ control the contributions of the current input and the spectral suppression term, respectively.
 
 ## 📁 Repository Structure
 
