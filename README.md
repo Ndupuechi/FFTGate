@@ -34,6 +34,7 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 </p>
 
 
+
 ### FFT-based gating
 
 For a pre-activation value $x$ in channel $c$, the activation output is
