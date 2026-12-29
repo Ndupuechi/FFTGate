@@ -40,6 +40,7 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 | --- | --- |
 | [AblationStudy](AblationStudy/) | VGG16 experiments on CIFAR-100 varying the [FFTGate components](AblationStudy/FFTGate_vs_Components/VGG16_Cifar100/) and [temporal window length](AblationStudy/FFTGate_vs_T-T8_T16_T32_T64_T128_T256_T512/VGG16_Cifar100/). |
 | [CIFAR](CIFAR/) | VGG16 experiments on [CIFAR-10](CIFAR/CIFAR10/VGG16/) and [CIFAR-100](CIFAR/CIFAR100/). |
+| [Figures](Figures/) | Overview of the proposed FFTGate framework. |
 | [Comparative_Study/Results](Comparative_Study/Results/) | Comparative results, ablations, gradient signal-to-noise diagnostics, and [training and inference efficiency analyses](Comparative_Study/Results/ComplexityandEfficiencyAnalysis/). |
 | [IWSLT](IWSLT/) | Transformer experiments for [English to French](IWSLT/EN-FR/) and [French to English](IWSLT/FR-EN/). |
 | [ImageNet](ImageNet/) | ConvNeXtV1-Atto experiments on ImageNet-1K, training and test logs, and comparison plots. |
