@@ -4,6 +4,24 @@
 
 [Emeka Ndupuechi and Christian Beecks · Information Fusion, 129 (2026), 103987](https://doi.org/10.1016/j.inffus.2025.103987)
 
+## 📄 Citation
+
+If you use FFTGate in your research, please cite the following paper:
+
+```bibtex
+@article{ndupuechi2026fftgate,
+  title   = {Fast Fourier Transform Gated Activation Function ({FFTGate})},
+  author  = {Ndupuechi, Emeka and Beecks, Christian},
+  journal = {Information Fusion},
+  volume  = {129},
+  pages   = {103987},
+  year    = {2026},
+  doi     = {10.1016/j.inffus.2025.103987}
+}
+```
+
+## Overview
+
 ## Overview
 
 FFTGate is an activation function that uses frequency information from activation histories to modulate current pre-activation inputs.
@@ -160,18 +178,3 @@ Average latency per batch, peak GPU memory, and throughput from Table 9.
 
 For French to English, FFTGate reduces inference latency from 49.33 to 27.24 ms per batch compared with GEGLU. ReLU remains the fastest of the evaluated activation functions in both directions.
 
-## 📄 Citation
-
-If you use FFTGate in your research, please cite the [paper](https://doi.org/10.1016/j.inffus.2025.103987).
-
-```bibtex
-@article{ndupuechi2026fftgate,
-  title   = {Fast Fourier Transform Gated Activation Function ({FFTGate})},
-  author  = {Ndupuechi, Emeka and Beecks, Christian},
-  journal = {Information Fusion},
-  volume  = {129},
-  pages   = {103987},
-  year    = {2026},
-  doi     = {10.1016/j.inffus.2025.103987}
-}
-```
