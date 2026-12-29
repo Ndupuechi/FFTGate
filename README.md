@@ -47,54 +47,98 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 | [Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/) | German to English neural machine translation experiments using a [Seq2Seq model](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/FFTGate_Seq2Seq_DE_EN.py) on the Kaggle dataset, [FFTGate implementation](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/activation/FFTGate.py), and corresponding results including experiment logs and BLEU scores. |
 
 
-
 ## 📊 Classification Results
 
 ### CIFAR-10 and CIFAR-100
 
-VGG16 Top-1 test accuracy (%) over five runs, reported as mean ± standard deviation. Selected baselines from Table 1 of the paper are shown below.
+Comparison of Top-1 test accuracy (%) on CIFAR-10 and CIFAR-100 using VGG16 with state-of-the-art, recently proposed, and the proposed FFTGate activation functions. Results are reported as mean ± standard deviation over five runs (Table 1 of the paper).
 
 | Activation function | CIFAR-10 | CIFAR-100 |
 | --- | ---: | ---: |
+| Sigmoid | 87.69 ± 0.49 | 37.75 ± 0.59 |
+| Tanh | 90.49 ± 0.11 | 58.43 ± 0.38 |
+| Elliott | 87.94 ± 0.49 | 33.20 ± 0.97 |
 | ReLU | 92.84 ± 0.19 | 67.47 ± 0.44 |
+| LReLU | 91.09 ± 0.09 | 65.72 ± 0.14 |
+| PReLU | 92.19 ± 0.08 | 65.26 ± 0.40 |
+| ELU | 88.55 ± 1.17 | 51.35 ± 3.01 |
+| SELU | 92.25 ± 0.28 | 64.55 ± 0.43 |
 | GELU | 92.40 ± 0.09 | 67.25 ± 0.38 |
+| CELU | 88.11 ± 0.14 | 55.78 ± 0.69 |
 | Softplus | 92.69 ± 0.20 | 67.70 ± 0.19 |
-| Mish | 92.85 ± 0.25 | 68.13 ± 0.40 |
-| **FFTGate** | **92.92 ± 0.03** | **68.87 ± 0.57** |
+| Swish | 92.32 ± 0.20 | 66.05 ± 0.82 |
+| ABReLU | 92.36 ± 0.15 | 66.95 ± 0.09 |
+| LiSHT | 89.83 ± 0.28 | 58.87 ± 0.81 |
+| SRS | 92.06 ± 0.26 | 58.22 ± 1.09 |
+| Mish | **92.85** ± 0.25 | **68.13** ± 0.40 |
+| PAU | 92.00 ± 0.26 | 64.14 ± 0.62 |
+| PDELU | 92.80 ± 0.13 | 67.92 ± 0.32 |
+| **FFTGate** | **92.92** ± 0.03 | **68.87** ± 0.57 |
 
-FFTGate improves mean Top-1 accuracy over Mish by 0.07 percentage points on CIFAR-10 and 0.74 percentage points on CIFAR-100.
+FFTGate improves mean Top-1 test accuracy on CIFAR-100 by 0.74 percentage points over Mish, the best-performing baseline activation function.
 
 ### ImageNet-1K
 
-ConvNeXtV1-Atto Top-1 accuracy (%) from Table 3.
+Comparison of Top-1 test accuracy (%) on ImageNet-1K using ConvNeXtV1-Atto with state-of-the-art, recently proposed, and the proposed FFTGate activation functions.
 
 | Activation function | Best | Last |
 | --- | ---: | ---: |
 | ReLU | 55.61 | 55.61 |
-| GELU | 57.66 | 57.66 |
+| GELU | **57.66** | **57.66** |
 | TanhExp | 56.38 | 56.38 |
 | GEGLU | 57.00 | 57.00 |
 | **FFTGate** | **58.02** | **58.02** |
 
+FFTGate improves Top-1 test accuracy on ImageNet-1K by 0.36 percentage points over GELU, the best-performing baseline activation function.
+
+
 ## 🌐 Neural Machine Translation Results
-
-### Kaggle German to English
-
-The Seq2Seq model with FFTGate achieves **23.87 ± 0.74 BLEU**, a gain of **2.94 BLEU** over Tanh (20.93 ± 0.91), the strongest baseline in Table 2.
 
 ### IWSLT’13 English to French and French to English
 
-Best Transformer BLEU scores from Tables 4 and 5.
+Comparison of BLEU scores on IWSLT’13 using a Transformer with state-of-the-art, recently proposed, and the proposed FFTGate activation functions.
 
 | Activation function | EN → FR | FR → EN |
 | --- | ---: | ---: |
-| ReLU | 36.66 | 36.32 |
+| ReLU | **36.66** | **36.32** |
 | GELU | 36.58 | 36.12 |
 | TanhExp | 36.35 | 35.77 |
 | GEGLU | 35.52 | 35.28 |
 | **FFTGate** | **37.54** | **37.40** |
 
-FFTGate improves on ReLU by **0.88 BLEU** for English to French and **1.08 BLEU** for French to English.
+FFTGate improves BLEU scores over ReLU, the best-performing baseline activation function, by 0.88 BLEU for English to French and 1.08 BLEU for French to English.
+
+### Kaggle German to English
+
+Comparison of BLEU scores on German to English neural machine translation using a Seq2Seq model with state-of-the-art, recently proposed, and the proposed FFTGate activation functions. Results are reported as mean ± standard deviation over five runs.
+
+| Activation function | DE → EN |
+| --- | ---: |
+| Sigmoid | 14.59 ± 0.47 |
+| Tanh | **20.93** ± 0.91 |
+| Elliott | 14.49 ± 0.96 |
+| ReLU | 18.88 ± 0.86 |
+| LReLU | 18.89 ± 0.82 |
+| PReLU | 20.04 ± 0.98 |
+| ELU | 19.40 ± 1.33 |
+| SELU | 20.85 ± 0.64 |
+| GELU | 18.75 ± 1.83 |
+| CELU | 18.71 ± 0.55 |
+| Softplus | 16.78 ± 0.84 |
+| Swish | 19.51 ± 0.97 |
+| ABReLU | 17.55 ± 0.63 |
+| LiSHT | 20.39 ± 0.93 |
+| SRS | 20.66 ± 0.78 |
+| Mish | 19.56 ± 1.15 |
+| PAU | 20.11 ± 1.24 |
+| PDELU | 19.07 ± 0.95 |
+| **FFTGate** | **23.87** ± 0.74 |
+
+FFTGate improves the mean BLEU score over Tanh, the best-performing baseline activation function, by 2.94 BLEU.
+
+
+
+
 
 ## 🧪 Ablation Results
 
