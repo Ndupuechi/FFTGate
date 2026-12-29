@@ -38,14 +38,13 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 
 | Directory | Contents |
 | --- | --- |
-| [AblationStudy](AblationStudy/) | Ablation studies on CIFAR-100 using VGG16 to analyze (i) the effect of [individual FFTGate components](AblationStudy/FFTGate_vs_Components/VGG16_Cifar100/) and (ii) the effect of varying [FFTGate's temporal activation history window length $T$](AblationStudy/FFTGate_vs_T-T8_T16_T32_T64_T128_T256_T512/VGG16_Cifar100/) on model performance. |
-| [CIFAR](CIFAR/) | VGG16 experiments on [CIFAR-10](CIFAR/CIFAR10/VGG16/) and [CIFAR-100](CIFAR/CIFAR100/). |
-| [Comparative_Study/Results](Comparative_Study/Results/) | Comparative evaluation against state-of-the-art activation functions, ablation studies, gradient signal-to-noise ratio analysis, and [training and inference efficiency analyses](Comparative_Study/Results/ComplexityandEfficiencyAnalysis/). |
+| [AblationStudy](AblationStudy/) | Ablation studies on CIFAR-100 using VGG16 to analyze (i) the effect of [individual FFTGate components](AblationStudy/FFTGate_vs_Components/VGG16_Cifar100/) and (ii) the effect of varying [FFTGate's temporal activation history window length $T$](AblationStudy/FFTGate_vs_T-T8_T16_T32_T64_T128_T256_T512/VGG16_Cifar100/) on model performance, and corresponding results including training and test logs. |
+| [CIFAR](CIFAR/) | Image classification experiments using VGG16 on [CIFAR-10](CIFAR/CIFAR10/VGG16/) and [CIFAR-100](CIFAR/CIFAR100/), and corresponding results including training and test logs. |
+| [Comparative_Study/Results](Comparative_Study/Results/) | Results of comparative evaluation against state-of-the-art activation functions, ablation studies, gradient signal-to-noise ratio analysis, and [training and inference efficiency analyses](Comparative_Study/Results/ComplexityandEfficiencyAnalysis/), including comparison plots. |
 | [Figures](Figures/) | Overview of the proposed FFTGate framework. |
-| [IWSLT](IWSLT/) | Transformer experiments for [English to French](IWSLT/EN-FR/) and [French to English](IWSLT/FR-EN/) neural machine translation. |
-| [ImageNet](ImageNet/) | ConvNeXtV1-Atto experiments on ImageNet-1K, training and test logs, and comparison plots. |
-| [Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/) | German to English [Seq2Seq experiment](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/FFTGate_Seq2Seq_DE_EN.py), [FFTGate implementation](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/activation/FFTGate.py), and results. |
-
+| [IWSLT](IWSLT/) | Neural machine translation experiments using a Transformer on IWSLT'13 for [English to French](IWSLT/EN-FR/) and [French to English](IWSLT/FR-EN/), and corresponding results including training and test logs and [comparison plots](Comparative_Study/Results/IWSLT/). |
+| [ImageNet](ImageNet/) | Image classification experiments using ConvNeXtV1-Atto on ImageNet-1K, and corresponding results including training and test logs and comparison plots. |
+| [Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/) | German to English neural machine translation experiments using a [Seq2Seq model](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/FFTGate_Seq2Seq_DE_EN.py) on the Kaggle dataset, [FFTGate implementation](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/activation/FFTGate.py), and corresponding results including experiment logs and BLEU scores. |
 
 
 
