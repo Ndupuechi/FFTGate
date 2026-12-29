@@ -137,16 +137,13 @@ Comparison of BLEU scores on German to English neural machine translation using 
 FFTGate improves the mean BLEU score over Tanh, the best-performing baseline activation function, by 2.94 BLEU.
 
 
-
-
-
 ## 🧪 Ablation Results
 
-Both studies use VGG16 on CIFAR-100. **Best** and **Last** refer to Top-1 test accuracy (%) at the best and final epochs of each experiment. The main CIFAR comparison above reports averages across five runs.
+Both ablation studies are conducted on CIFAR-100 using VGG16. **Best** and **Last** denote the Top-1 test accuracy (%) at the best and final epochs of each experiment, respectively.
 
-### Temporal Window Length
+### Effect of Varying the Temporal Activation History Window Length $T$
 
-| Window length (batches) | Best | Last |
+| Temporal activation history window length $T$ | Best | Last |
 | ---: | ---: | ---: |
 | 8 | 67.20 | 66.81 |
 | 16 | 68.72 | 68.24 |
@@ -156,31 +153,33 @@ Both studies use VGG16 on CIFAR-100. **Best** and **Last** refer to Top-1 test a
 | 256 | 69.03 | 68.84 |
 | 512 | 68.94 | 68.33 |
 
-A window of 64 batches yields the highest accuracy at both the best and final epochs in this experiment (Table 6).
 
-### Component Ablation Study
+### Effect of FFTGate Components
 
-Starting from Base FFTGate, each successive row retains the components added in the preceding rows (Table 7).
+Each component was incrementally added to evaluate its effect on both the best and final test accuracies.
 
 | Variant | Best | Last |
 | --- | ---: | ---: |
 | No FFT-based gating, $x\sigma(x)$ | 65.33 | 64.94 |
-| No FFT term, $x\sigma(\gamma_1 x)$ | 67.12 | 66.51 |
+| No FFT-based suppression term, $x\sigma(\gamma_1 x)$ | 67.12 | 66.51 |
 | Base FFTGate | 67.62 | 67.39 |
 | + Residual smoothing | 67.90 | 67.18 |
 | + James–Stein smoothing | 68.61 | 68.33 |
-| + Target regularization | 68.70 | 68.28 |
-| **+ Temporal decay (full FFTGate)** | **69.55** | **69.18** |
+| + Adaptive target regularization | 68.70 | 68.28 |
+| **+ Temporal activation history decay (full FFTGate)** | **69.55** | **69.18** |
+
+The full FFTGate configuration improves Top-1 test accuracy by 1.93 percentage points over Base FFTGate at the best epoch.
+
 
 ## ⚡ Training and Inference Efficiency
 
-The IWSLT’13 Transformer experiments used an NVIDIA GeForce RTX 4080 SUPER GPU with 16 GB of VRAM, PyTorch 2.2.0, and CUDA 12.1. The tables compare FFTGate at $T=32$ with the four baseline activation functions. Throughput is measured in millions of tokens per second.
+The training and inference efficiency of FFTGate with a temporal activation history window length of $T=32$ is compared against four baseline activation functions using a Transformer on IWSLT’13. All experiments are conducted using an NVIDIA GeForce RTX 4080 SUPER GPU with 16 GB of VRAM, PyTorch 2.2.0, and CUDA 12.1. Throughput is measured in millions of tokens per second.
 
 ### Training
 
-Selected results from Table 8.
+Comparison of training runtime per epoch, peak GPU memory, and throughput.
 
-| Activation | Seconds/epoch EN → FR | Seconds/epoch FR → EN | Peak VRAM (MB) EN → FR | Peak VRAM (MB) FR → EN | Throughput EN → FR | Throughput FR → EN |
+| Activation function | Runtime (s/epoch) EN → FR | Runtime (s/epoch) FR → EN | Peak VRAM (MB) EN → FR | Peak VRAM (MB) FR → EN | Throughput EN → FR | Throughput FR → EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ReLU | 58.51 | 58.61 | 2622.52 | 2569.00 | 10.67 | 10.65 |
 | GELU | 58.66 | 59.79 | 2977.62 | 2934.99 | 10.64 | 10.44 |
@@ -190,13 +189,13 @@ Selected results from Table 8.
 
 ### Inference
 
-Average latency per batch, peak GPU memory, and throughput from Table 9.
+Comparison of average inference latency per batch, peak GPU memory, and throughput.
 
-| Activation | ms/batch EN → FR | ms/batch FR → EN | Peak VRAM (MB) EN → FR | Peak VRAM (MB) FR → EN | Throughput EN → FR | Throughput FR → EN |
+| Activation function | Latency (ms/batch) EN → FR | Latency (ms/batch) FR → EN | Peak VRAM (MB) EN → FR | Peak VRAM (MB) FR → EN | Throughput EN → FR | Throughput FR → EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ReLU | 19.73 | 20.39 | 1311.86 | 1272.26 | 0.1084 | 0.1314 |
 | GELU | 20.32 | 21.60 | 1311.86 | 1272.26 | 0.1082 | 0.1280 |
-| TanhExp | 21.81 | 23.39 | 1312.65 | 1272.23 | 0.1015 | 0.1210 |
+| TanhExp | 21.81 | 23.39 | 1312.65 | 1272.23 | 0.0951 | 0.1210 |
 | GEGLU | 44.74 | 49.33 | 2131.78 | 2101.21 | 0.0526 | 0.0612 |
 | **FFTGate** | 26.96 | 27.24 | 1334.90 | 1305.34 | 0.0849 | 0.1010 |
 
