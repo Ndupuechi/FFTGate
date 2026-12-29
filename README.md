@@ -6,6 +6,8 @@
 
 ## 📄 Citation
 
+<img src="Figures/top.svg" width="100%">
+
 If you use FFTGate in your research, please cite:
 
 ```bibtex
@@ -19,15 +21,17 @@ If you use FFTGate in your research, please cite:
   doi     = {10.1016/j.inffus.2025.103987}
 }
 ```
----
+<img src="Figures/bottom.svg" width="100%">
 
 ## Overview
+
+<img src="Figures/divider_top.svg" width="100%">
 
 FFTGate is a novel activation function that incorporates temporal and spectral information from neuron activation histories into the activation process.
 
 Specifically, FFTGate first computes an FFT-based gating signal using current neuron pre-activation inputs and spectral features extracted from decayed temporal activation histories of length $T$. Then it uses the computed FFT-based gating signal to adaptively modulate the current neuron pre-activation inputs, thereby enabling networks to adapt more effectively to evolving activation patterns and improve generalization.
 
----
+<img src="Figures/top.svg" width="100%">
 
 ## Framework
 
