@@ -18,7 +18,8 @@ If you use FFTGate in your research, please cite:
   year    = {2026},
   doi     = {10.1016/j.inffus.2025.103987}
 }
-```
+
+---
 
 ## Overview
 
@@ -26,13 +27,15 @@ FFTGate is a novel activation function that incorporates temporal and spectral i
 
 Specifically, FFTGate first computes an FFT-based gating signal using current neuron pre-activation inputs and spectral features extracted from decayed temporal activation histories of length $T$. Then it uses the computed FFT-based gating signal to adaptively modulate the current neuron pre-activation inputs, thereby enabling networks to adapt more effectively to evolving activation patterns and improve generalization.
 
+---
 
-## Architecture
+## Framework
 
 <p align="center">
   <img src="Figures/fftgate_architecture.svg" width="550" alt="Overview of the proposed FFTGate framework">
 </p>
 
+---
 
 ## 📁 Repository Structure
 
@@ -46,6 +49,7 @@ Specifically, FFTGate first computes an FFT-based gating signal using current ne
 | [ImageNet](ImageNet/) | Image classification experiments using ConvNeXtV1-Atto on ImageNet-1K, and corresponding results including training and test logs and comparison plots. |
 | [Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/) | German to English neural machine translation experiments using a [Seq2Seq model](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/FFTGate_Seq2Seq_DE_EN.py) on the Kaggle dataset, [FFTGate implementation](Kaggle_Dataset/Seq2Seq_FFTGate_DE_EN/activation/FFTGate.py), and corresponding results including experiment logs and BLEU scores. |
 
+---
 
 ## 📊 Classification Results
 
@@ -91,6 +95,7 @@ Comparison of Top-1 test accuracy (%) on ImageNet-1K using ConvNeXtV1-Atto with 
 
 FFTGate improves Top-1 test accuracy on ImageNet-1K by 0.36 percentage points over GELU, the best-performing baseline activation function.
 
+---
 
 ## 🌐 Neural Machine Translation Results
 
@@ -136,6 +141,7 @@ Comparison of BLEU scores on German to English neural machine translation using 
 
 FFTGate improves the mean BLEU score over Tanh, the best-performing baseline activation function, by 2.94 BLEU.
 
+---
 
 ## 🧪 Ablation Results
 
@@ -168,6 +174,7 @@ Each component was incrementally added to evaluate its effect on both the best a
 | + Adaptive target regularization | 68.70 | 68.28 |
 | **+ Temporal activation history decay (full FFTGate)** | **69.55** | **69.18** |
 
+---
 
 ## ⚡ Training and Inference Efficiency
 
