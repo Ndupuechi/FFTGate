@@ -4,8 +4,6 @@
 
 [Emeka Ndupuechi and Christian Beecks · Information Fusion, 129 (2026), 103987](https://doi.org/10.1016/j.inffus.2025.103987)
 
----
-
 ## 📄 Citation
 
 If you use FFTGate in your research, please cite:
