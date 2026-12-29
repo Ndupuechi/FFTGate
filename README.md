@@ -6,7 +6,7 @@
 
 ## 📄 Citation
 
-If you use FFTGate in your research, please cite the following paper:
+If you use FFTGate in your research, please cite:
 
 ```bibtex
 @article{ndupuechi2026fftgate,
@@ -22,13 +22,17 @@ If you use FFTGate in your research, please cite the following paper:
 
 ## Overview
 
-## Overview
+FFTGate is a novel activation function that incorporates temporal and spectral information from neuron activation histories into the activation process.
 
-FFTGate is an activation function that uses frequency information from activation histories to modulate current pre-activation inputs.
+Specifically, FFTGate first computes an FFT-based gating signal using current neuron pre-activation inputs and spectral features extracted from decayed temporal activation histories of length $T$. Then it uses the computed FFT-based gating signal to adaptively modulate the current neuron pre-activation inputs, thereby enabling networks to adapt more effectively to evolving activation patterns and improve generalization.
 
-During training, FFTGate maintains a sliding window of the most recent $T$ batch means for each channel. It applies the Fast Fourier Transform (FFT) along the temporal dimension of the decayed history and averages the spectral magnitudes for each channel.
 
-A sigmoid gate combines the current pre-activation input with the corresponding channel’s average spectral magnitude. This allows two identical pre-activation values to produce different outputs when their activation histories differ.
+## Architecture
+
+<p align="center">
+  <img src="figures/fftgate_architecture.svg" width="750" alt="Overview of the proposed FFTGate framework">
+</p>
+
 
 ## Architecture
 
